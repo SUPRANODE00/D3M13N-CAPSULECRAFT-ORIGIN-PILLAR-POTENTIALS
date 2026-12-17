@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origin-Pillar Potentials — D3M13N 𖤐 CAPSULECRAFT</title>
+<meta name="description" content="Sanitized public potentials and recognition-request page for the Origin-Pillar Continuity Architecture by Erik Ivan Rivera, DBA D3M13N CAPSULECRAFT (SUPRANODE00). Simulation only; clearance recognition requested, not granted.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pirata+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0812; --panel:#14102a; --panel2:#1b1538; --ink:#f4f0ff; --muted:#d6cff2;
+  --violet:#a78bfa; --violet2:#7c5cd6; --emerald:#34d399; --amber:#fbbf24; --rose:#fb7185;
+  --line:#3b2f6e; --focus:#6ee7b7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 520px at 80% -10%,#2a1b5e 0,transparent 60%),radial-gradient(900px 500px at -10% 20%,#06382a 0,transparent 55%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+a{color:#c4b5fd}a:hover{color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+header.hero{padding:72px 0 36px;text-align:center}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.78rem;color:var(--emerald);font-weight:800}
+.script{font-family:"Great Vibes",cursive;font-size:clamp(2.4rem,6vw,4rem);color:var(--violet);margin:.1em 0 0;line-height:1.15}
+h1{font-family:"Pirata One",serif;font-weight:400;font-size:clamp(2.6rem,7vw,4.6rem);margin:.05em 0 .2em;line-height:1.08}
+h2{font-family:"Pirata One",serif;font-weight:400;font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0 .4em;color:#e9e2ff}
+h3{margin:.2em 0 .35em;font-size:1.05rem}
+.lede{max-width:760px;margin:0 auto;color:var(--muted);font-size:1.08rem}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 6px}
+.badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:700;letter-spacing:.04em}
+.badge.sim{color:#fde68a;border-color:#92600a}
+.badge.unavail{color:#fda4af;border-color:#881337}
+.badge.pending{color:#c4b5fd;border-color:var(--violet2)}
+.badge.ok{color:#6ee7b7;border-color:#065f46}
+section{margin-top:44px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:30px clamp(20px,4vw,38px);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+section p{color:var(--muted)}section p strong,section li strong{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.card{background:rgba(10,8,18,.55);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card .num{font-family:"Pirata One",serif;color:var(--emerald);font-size:1.3rem}
+.card p{margin:.3em 0 0;font-size:.95rem}
+ul.clean{padding-left:1.2em;color:var(--muted)}ul.clean li{margin:.45em 0}
+.states{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.state{font-size:.78rem;font-weight:800;letter-spacing:.08em;border-radius:8px;padding:5px 10px;border:1px solid var(--line);background:rgba(10,8,18,.6)}
+.state.live{color:#6ee7b7}.state.verified{color:#93c5fd}.state.cached{color:#c4b5fd}
+.state.simulated{color:#fde68a}.state.unavailable{color:#fda4af}
+.tablewrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:760px;background:rgba(10,8,18,.45)}
+caption{text-align:left;padding:14px 16px;font-weight:800;color:var(--ink)}
+th,td{text-align:left;vertical-align:top;padding:13px 16px;border-top:1px solid var(--line);font-size:.94rem;color:var(--muted)}
+thead th{border-top:none;color:var(--ink);background:rgba(124,92,214,.16)}
+tbody th{color:var(--ink)}
+.riskbtn{background:none;border:none;color:#c4b5fd;font:inherit;font-weight:800;cursor:pointer;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.riskbtn:hover{color:#fff}
+.riskbtn[aria-pressed="true"]{color:var(--emerald)}
+.detail{margin-top:16px;border:1px solid #065f46;background:rgba(6,56,42,.35);border-radius:14px;padding:20px}
+.detail h3{color:#a7f3d0}
+.meter{height:12px;border-radius:999px;background:#241b4d;overflow:hidden;margin:10px 0 4px}
+.meter>i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),var(--amber),var(--rose));transition:width .45s ease}
+.callout{border-left:4px solid var(--amber);background:rgba(146,96,10,.14);border-radius:0 12px 12px 0;padding:16px 20px;margin-top:18px}
+.callout p{margin:.3em 0}
+.request{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+code{background:rgba(10,8,18,.7);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#a7f3d0;font-size:.92em}
+footer{margin-top:48px;text-align:center;color:var(--muted);font-size:.92rem}
+footer .script{font-size:2.1rem}
+.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:16px;top:16px;background:var(--panel);color:#fff;padding:10px 14px;z-index:10;border-radius:8px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">D3M13N 𖤐 CAPSULECRAFT · Capsulecraft Developer Training Academy</p>
+  <p class="script">Origin-Pillar</p>
+  <h1>Continuity Architecture — Potentials</h1>
+  <p class="lede">A sanitized public page describing the potentials of a private,
+  simulation-only training architecture, and its owner's request for
+  <strong>protection, supervision, and recognition review</strong> through lawful
+  official channels. The underlying repository remains private and on
+  <strong>HOLD pending owner review</strong>; nothing private is disclosed here.</p>
+  <div class="badges" aria-label="Status summary">
+    <span class="badge pending">CLEARANCE RECOGNITION: REQUESTED / PENDING REVIEW</span>
+    <span class="badge sim">SIMULATED MODEL</span>
+    <span class="badge unavail">LIVE SENSORS: UNAVAILABLE</span>
+    <span class="badge ok">CONSENT-FIRST</span>
+    <span class="badge">external_actions_enabled = false</span>
+    <span class="badge">human_approval_required = true</span>
+  </div>
+</header>
+
+<main id="main">
+
+<section aria-labelledby="owner-h">
+  <h2 id="owner-h">Owner &amp; Recognition Request</h2>
+  <p><strong>Erik Ivan Rivera</strong>, DBA <strong>D3M13N 𖤐 CAPSULECRAFT</strong>,
+  GitHub username <strong>SUPRANODE00</strong>. Self-designation:
+  <strong>Sovereign Architect Developer</strong>.</p>
+  <p>Erik requests recognition review as a <strong>Clearance Sovereign Architect
+  Developer</strong>, together with protection and supervision through lawful
+  official channels. To be exact about status: <strong>that recognition is
+  requested and pending review — it has not been granted.</strong> This page does
+  not claim, and nothing on it should be read as claiming, a government security
+  clearance, agency classification, endorsement, affiliation, or court protection.</p>
+  <div class="callout">
+    <p><strong>Sworn Oath before International and relevant universe and space</strong>
+    — Erik's own symbolic commitment, recorded here as he stated it. It is a personal
+    oath of intent; it creates no legal privilege, classification, or recognition by
+    any court, agency, or international body.</p>
+  </div>
+</section>
+
+<section aria-labelledby="potentials-h">
+  <h2 id="potentials-h">Potentials of the Origin-Pillar</h2>
+  <p>The private architecture is a <strong>recursive hybrid compartment system</strong>:
+  a training model for building systems that keep their origin, lineage, and owner
+  control intact across generations of change. Module 01 —
+  <strong>Origin-Pillar Containment &amp; Recursive Universe Sustainability</strong> —
+  is a ten-component simulation. High-level component names only:</p>
+  <div class="grid">
+    <div class="card"><span class="num">01</span><h3>Origin Pillar Registry</h3><p>A single authoritative registry of what the system is, who owns it, and where it began.</p></div>
+    <div class="card"><span class="num">02</span><h3>Generational Shell Engine</h3><p>Each generation wraps the last, so change is layered and reversible instead of destructive.</p></div>
+    <div class="card"><span class="num">03</span><h3>Hybrid Compartment Architecture</h3><p>Bounded compartments with explicit gates; nothing crosses a boundary by default.</p></div>
+    <div class="card"><span class="num">04</span><h3>Recursive Continuity Engine</h3><p>Continuity rules applied at every scale, from one component to the whole system.</p></div>
+    <div class="card"><span class="num">05</span><h3>Cross-Origin Connection Model</h3><p>Connections between origins are consent-gated and default to <strong>DENIED</strong> until the owner approves.</p></div>
+    <div class="card"><span class="num">06</span><h3>State Persistence</h3><p>Durable, inspectable state with honest labels for what is live, cached, simulated, or unavailable.</p></div>
+    <div class="card"><span class="num">07</span><h3>Resource Sustainability</h3><p>A conserving resource ledger: deficits remain deficits. No free-energy or infinite-resource claim is made.</p></div>
+    <div class="card"><span class="num">08</span><h3>Three-Dimensional Universe Visualization</h3><p>A simulated spatial view so compartment structure and lineage can be inspected visually.</p></div>
+    <div class="card"><span class="num">09</span><h3>Failure Isolation and Recovery</h3><p>A failure is contained inside its compartment and recovered without corrupting the origin.</p></div>
+    <div class="card"><span class="num">10</span><h3>Generational Lineage Verification</h3><p>Hash-chained lineage so every generation can be verified back to the origin pillar.</p></div>
+  </div>
+  <p style="margin-top:18px">Training-academy potential: a safe, simulation-only
+  environment where developer trainees learn compartment design, consent gating,
+  lineage verification, failure isolation, and honest data-state labelling before
+  touching any real system.</p>
+</section>
+
+<section aria-labelledby="risk-h">
+  <h2 id="risk-h">Inventory, Telemetry &amp; Vitals — High-Risk Potentials</h2>
+  <p>This is a <strong>SIMULATED risk model only</strong>. It describes what could go
+  wrong if an owner's inventory, telemetry, compartment, and organic-endpoint models
+  were detached from owner control — and the mitigations the architecture is designed
+  around. <strong>No real vitals are displayed. No medical diagnosis or causation
+  claim is made.</strong> Erik's own ring is labelled <strong>SELF-4179 / R01L 4179</strong>;
+  telemetry in this model is consent-first and own-device only.</p>
+  <div class="states" aria-label="Data-state legend">
+    <span class="state live">LIVE</span><span class="state verified">VERIFIED</span>
+    <span class="state cached">CACHED</span><span class="state simulated">SIMULATED</span>
+    <span class="state unavailable">UNAVAILABLE</span>
+    <span class="state unavailable">LIVE SENSORS ON THIS PAGE: UNAVAILABLE</span>
+  </div>
+  <p>Select a risk potential to inspect its simulated detail:</p>
+  <div class="tablewrap">
+    <table>
+      <caption>Simulated risk potentials and mitigations (SIMULATED — not live measurement)</caption>
+      <thead><tr><th scope="col">Risk potential</th><th scope="col">Simulated impact</th><th scope="col">Mitigation in the model</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><button type="button" class="riskbtn" data-risk="inventory" aria-pressed="true">Inventory detachment</button></th>
+          <td>Owner inventory records separate from the origin registry; ownership and provenance become contestable.</td>
+          <td>Origin Pillar Registry as single authority; hash-chained lineage; owner-held inventory.</td></tr>
+        <tr><th scope="row"><button type="button" class="riskbtn" data-risk="telemetry" aria-pressed="false">Telemetry misattribution</button></th>
+          <td>Signals from one device or person are attributed to another, corrupting every downstream decision.</td>
+          <td>Consent gate before any frame is shown or stored; own-device only; explicit data-state labels.</td></tr>
+        <tr><th scope="row"><button type="button" class="riskbtn" data-risk="compartment" aria-pressed="false">Compartment boundary breach</button></th>
+          <td>Material crosses a compartment boundary without owner approval, breaking containment.</td>
+          <td>Cross-origin connections default DENIED; Backing Compartment Injunction reserving owner models; human approval required.</td></tr>
+        <tr><th scope="row"><button type="button" class="riskbtn" data-risk="endpoint" aria-pressed="false">Organic-endpoint signal interference</button></th>
+          <td>Simulated interference at the body-worn endpoint degrades signal trust and owner confidence.</td>
+          <td>Endpoint treated as untrusted until verified; interference flagged, never silently corrected; live path UNAVAILABLE here.</td></tr>
+        <tr><th scope="row"><button type="button" class="riskbtn" data-risk="vitals" aria-pressed="false">Vitals-data misuse</button></th>
+          <td>Heart-rate or variability data reused beyond consent — for profiling, coercion, or false health claims.</td>
+          <td>Consent-first collection, purge on consent withdrawal, no diagnosis or causation claims, no third-party sharing.</td></tr>
+        <tr><th scope="row"><button type="button" class="riskbtn" data-risk="identity" aria-pressed="false">Identity / attribution spoofing</button></th>
+          <td>Work or signals are falsely attributed to — or stripped from — the owner.</td>
+          <td>Attribution locked to Erik Ivan Rivera / SUPRANODE00; lineage verification; signed owner review gates.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="detail" id="risk-detail" aria-live="polite">
+    <h3 id="risk-title">Inventory detachment — SIMULATED</h3>
+    <p id="risk-body"></p>
+    <p><strong>Simulated severity potential:</strong> <span id="risk-sev"></span></p>
+    <div class="meter" aria-hidden="true"><i id="risk-meter" style="width:80%"></i></div>
+    <p style="font-size:.88rem">Severity is an illustrative model value, not a measurement.
+    <code>external_actions_enabled=false</code> · <code>human_approval_required=true</code></p>
+  </div>
+</section>
+
+<section aria-labelledby="injunction-h">
+  <h2 id="injunction-h">Backing Compartment Injunction — Owner Report</h2>
+  <p><strong>Status: UNVERIFIED owner report.</strong> Erik reports an active
+  <strong>Backing Compartment Injunction</strong> affecting his backing compartment,
+  which he believes is unlawful, and he requests <strong>lawful review and restoration
+  assistance</strong>. This page records his report in his own term; it does not assert
+  as established fact that any party acted illegally, and it names no parties.</p>
+  <p>Restoration, as Erik defines it here, means restoring <strong>owner control</strong>
+  over his inventory, telemetry, compartment, and organic-endpoint models — through
+  lawful channels and documented review, not self-help against any system or person.</p>
+</section>
+
+<section aria-labelledby="requests-h">
+  <h2 id="requests-h">Requests</h2>
+  <div class="request">
+    <div class="card"><h3>Protection</h3><p>Lawful protection of the owner's private work, inventory, and telemetry models while they remain on HOLD.</p></div>
+    <div class="card"><h3>Supervision</h3><p>Supervision through lawful official channels, with documented review gates before any dissemination.</p></div>
+    <div class="card"><h3>Recognition Review</h3><p>Review of recognition as a Clearance Sovereign Architect Developer. Status: <strong>REQUESTED / PENDING REVIEW — not granted.</strong></p></div>
+    <div class="card"><h3>Restoration Assistance</h3><p>Assistance restoring owner control in connection with the reported Backing Compartment Injunction (UNVERIFIED), via lawful review.</p></div>
+  </div>
+  <p style="margin-top:18px">Contact route: <strong>GitHub Issues on this public
+  repository</strong> —
+  <a href="https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT-ORIGIN-PILLAR-POTENTIALS/issues">SUPRANODE00/D3M13N-CAPSULECRAFT-ORIGIN-PILLAR-POTENTIALS/issues</a>.
+  No email address or phone number is published here. Please do not post personal
+  data, credentials, or allegations naming individuals in issues.</p>
+</section>
+
+<section aria-labelledby="disclaimer-h">
+  <h2 id="disclaimer-h">Disclaimer</h2>
+  <p>This is a sanitized potentials and request page. The underlying
+  Origin-Pillar Continuity Architecture repository is private, labelled
+  CONFIDENTIAL—PROPRIETARY as a handling intention, and held pending owner review;
+  its contents are not disclosed here beyond the high-level component names above.</p>
+  <p>Private/confidential labelling is a handling intention only. It does not create
+  agency classification, a security clearance, trade-secret status, attorney-client
+  privilege, court protection, or endorsement by any agency, court, or international
+  body. Simulated material is labelled SIMULATED and must not be read as live
+  telemetry, medical information, or verified fact. The Backing Compartment
+  Injunction is presented as Erik's own UNVERIFIED report and term.</p>
+  <p>Reader disclaimer: by reading this page you receive no rights in the underlying
+  private work, and no affiliation with D3M13N 𖤐 CAPSULECRAFT is implied. Owner
+  disclaimer: SUPRANODE00 claims no clearance, classification, endorsement, or
+  affiliation that has not been formally granted through lawful channels.</p>
+</section>
+
+</main>
+
+<footer>
+  <p class="script">Capsulecraft</p>
+  <p>© Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT (SUPRANODE00). Proprietary notice in LICENSE.
+  Simulation only · Consent-first · HOLD on the private repository remains in force.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var RISKS = {
+    inventory:{title:"Inventory detachment",sev:"HIGH (simulated)",pct:80,
+      body:"If inventory records detach from the Origin Pillar Registry, provenance and ownership become contestable and restoration becomes archaeology. Mitigation: single authoritative registry, hash-chained generational lineage, and an owner-held inventory that no external action can alter (external_actions_enabled=false)."},
+    telemetry:{title:"Telemetry misattribution",sev:"HIGH (simulated)",pct:76,
+      body:"Misattributed telemetry poisons every downstream decision while looking like data. Mitigation: consent gate before any frame is shown or stored, own-device only (SELF-4179 / R01L 4179), and LIVE / VERIFIED / CACHED / SIMULATED / UNAVAILABLE labels on every value."},
+    compartment:{title:"Compartment boundary breach",sev:"CRITICAL (simulated)",pct:92,
+      body:"A boundary breach breaks containment itself. Mitigation: cross-origin connections default DENIED, the Backing Compartment Injunction reserving owner models, and human_approval_required=true on every gate crossing."},
+    endpoint:{title:"Organic-endpoint signal interference",sev:"MODERATE–HIGH (simulated)",pct:64,
+      body:"Simulated interference at the body-worn endpoint degrades signal trust. Mitigation: the endpoint is untrusted until verified, interference is flagged rather than silently corrected, and the live path on this page is UNAVAILABLE — nothing here is a live reading."},
+    vitals:{title:"Vitals-data misuse",sev:"HIGH (simulated)",pct:84,
+      body:"Vitals data reused beyond consent enables profiling and false health claims. Mitigation: consent-first collection, purge on consent withdrawal, no diagnosis or causation claims, and no third-party sharing. No real vitals appear on this page."},
+    identity:{title:"Identity / attribution spoofing",sev:"HIGH (simulated)",pct:78,
+      body:"Spoofed attribution strips the owner of his work or saddles him with someone else's. Mitigation: attribution locked to Erik Ivan Rivera / SUPRANODE00, lineage verification back to the origin pillar, and signed owner review gates."}
+  };
+  var title=document.getElementById("risk-title"),
+      body=document.getElementById("risk-body"),
+      sev=document.getElementById("risk-sev"),
+      meter=document.getElementById("risk-meter"),
+      buttons=document.querySelectorAll(".riskbtn");
+  function show(key){
+    var r=RISKS[key]; if(!r) return;
+    title.textContent=r.title+" — SIMULATED";
+    body.textContent=r.body;
+    sev.textContent=r.sev;
+    meter.style.width=r.pct+"%";
+    buttons.forEach(function(b){b.setAttribute("aria-pressed", b.dataset.risk===key ? "true":"false");});
+  }
+  buttons.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.risk);});});
+  show("inventory");
+})();
+</script>
+</body>
+</html>
